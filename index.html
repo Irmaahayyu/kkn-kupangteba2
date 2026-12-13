@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KKN UNILA Kupang Teba 2 | Periode 2027</title>
+  <meta name="description" content="Website resmi KKN Universitas Lampung Kelompok Kupang Teba 2, Periode 2027.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Ikon -->
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+
+  <!-- Konfigurasi Warna & Font -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Montserrat"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            editorial: ['"Playfair Display"', 'serif']
+          },
+          colors: {
+            navy: {
+              950: '#071A33',
+              900: '#0B2545',
+              800: '#134074',
+              700: '#1B5299',
+              600: '#2563EB'
+            },
+            skykkn: {
+              600: '#0284C7',
+              500: '#0EA5E9',
+              400: '#38BDF8',
+              300: '#7DD3FC',
+              200: '#BAE6FD',
+              100: '#E0F2FE'
+            },
+            paper: '#FFFFFF'
+          }
+        }
+      }
+    };
+
+    // Fallback kalau logo atau foto lokal belum ada di folder assets
+    function handleLogoError(img) {
+      const parent = img.parentElement;
+      img.remove();
+      if (parent && parent.querySelectorAll("img").length === 0) {
+        parent.style.display = "none";
+        const divider = document.getElementById("hero-logo-divider");
+        if (divider) divider.style.display = "none";
+      }
+    }
+
+    function handleHeroPhotoError(img, label) {
+      const box = img.parentElement;
+      if (!box) return;
+      box.innerHTML = '<div class="hero-photo-fallback"><span>' + label + '</span></div>';
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="antialiased selection:bg-skykkn-400 selection:text-navy-900 bg-navy-900 text-white">
+
+  <!-- Tekstur grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-4 inset-x-0 z-40 px-4 sm:px-6 pointer-events-none">
+    <nav class="max-w-5xl mx-auto nav-glass rounded-full px-3.5 py-2 sm:px-5 flex items-center justify-between pointer-events-auto">
+      <a href="#beranda" class="flex items-center gap-2.5">
+        <div class="logo-pill" id="nav-logo-pill">
+          <img src="assets/logo/tutwuri.png" alt="Logo Tut Wuri Handayani" onerror="handleLogoError(this)">
+          <img src="assets/logo/unila.png" alt="Logo Unila" onerror="handleLogoError(this)">
+          <img src="assets/logo/kkn.png" alt="Logo KKN" onerror="handleLogoError(this)">
+        </div>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-wide text-white">KUPANG TEBA 2</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 text-sm font-semibold">
+        <a href="#beranda" class="px-4 py-1.5 rounded-full text-skykkn-100 hover:text-white hover:bg-white/15 transition-colors">Beranda</a>
+        <a href="#struktur" class="px-4 py-1.5 rounded-full text-skykkn-100 hover:text-white hover:bg-white/15 transition-colors">Struktur</a>
+        <a href="#program" class="px-4 py-1.5 rounded-full text-skykkn-100 hover:text-white hover:bg-white/15 transition-colors">Program Kerja</a>
+        <a href="#tentang-kami" class="px-4 py-1.5 rounded-full text-skykkn-100 hover:text-white hover:bg-white/15 transition-colors">Tentang Kami</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-3.5 sm:px-4 py-1.5 rounded-full bg-white text-navy-900 text-[11px] sm:text-xs font-heading font-extrabold tracking-wide shadow-sm">
+          Periode 2027
+        </span>
+        <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false"
+                class="md:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 nav-glass rounded-2xl p-3 pointer-events-auto">
+      <div class="flex flex-col gap-1 text-sm font-semibold">
+        <a href="#beranda" class="mobile-nav-link px-4 py-2.5 rounded-xl text-skykkn-100 hover:text-white hover:bg-white/15 transition-colors">Beranda</a>
+        <a href="#struktur" class="mobile-nav-link px-4 py-2.5 rounded-xl text-skykkn-100 hover:text-white hover:bg-white/15 transition-colors">Struktur Anggota</a>
+        <a href="#program" class="mobile-nav-link px-4 py-2.5 rounded-xl text-skykkn-100 hover:text-white hover:bg-white/15 transition-colors">Program Kerja</a>
+        <a href="#tentang-kami" class="mobile-nav-link px-4 py-2.5 rounded-xl text-skykkn-100 hover:text-white hover:bg-white/15 transition-colors">Tentang Kami</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 bg-navy-900">
+
+    <!-- ============ 1. BERANDA / HERO ============ -->
+    <section id="beranda" class="relative w-full overflow-hidden hero-bg">
+      <div class="absolute inset-0 banner-sunburst pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_36%,rgba(56,189,248,0.28),rgba(11,37,69,0.25)_68%)] pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Lengkung sudut kiri dan kanan atas -->
+      <svg class="absolute top-0 left-0 w-32 h-32 sm:w-48 sm:h-48 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M0 0 H145 C145 80 80 145 0 145 Z" fill="#FFFFFF"/>
+        <path d="M168 0 C168 93 93 168 0 168" stroke="rgba(224,242,254,0.65)" stroke-width="2.5"/>
+      </svg>
+      <svg class="absolute top-0 right-0 w-32 h-32 sm:w-48 sm:h-48 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <path d="M200 0 H55 C55 80 120 145 200 145 Z" fill="#FFFFFF"/>
+        <path d="M32 0 C32 93 107 168 200 168" stroke="rgba(224,242,254,0.65)" stroke-width="2.5"/>
+      </svg>
+
+      <!-- Orb cahaya biru muda -->
+      <div class="absolute top-1/4 left-[10%] w-72 h-72 rounded-full bg-skykkn-400/25 blur-[95px] animate-float-slow pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-1/3 right-[8%] w-80 h-80 rounded-full bg-skykkn-300/20 blur-[110px] animate-float-reverse pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Motif silang dan heksagon -->
+      <svg class="hidden md:block absolute top-36 left-12 w-20 h-36 text-white/25 pointer-events-none" viewBox="0 0 60 110" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.6">
+          <path d="M6 6L16 16M16 6L6 16"/><path d="M6 28L16 38M16 28L6 38"/>
+          <path d="M6 50L16 60M16 50L6 60"/><path d="M6 72L16 82M16 72L6 82"/>
+          <path d="M26 17L36 27M36 17L26 27"/><path d="M26 39L36 49M36 39L26 49"/>
+        </g>
+      </svg>
+      <svg class="hidden md:block absolute top-32 right-10 w-52 h-52 text-skykkn-100/25 pointer-events-none" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <polygon points="50,10 82,28 82,64 50,82 18,64 18,28" stroke="currentColor" stroke-width="1.4"/>
+        <polygon points="114,10 146,28 146,64 114,82 82,64 82,28" stroke="currentColor" stroke-width="1.4"/>
+        <polygon points="82,64 114,82 114,118 82,136 50,118 50,82" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+
+      <!-- LAYAR PERTAMA (100svh penuh): Judul + Lokasi + Slogan + Sobekan Kertas Atas -->
+      <div class="relative z-20 min-h-[100svh] flex flex-col justify-between pt-24">
+        <!-- Isi tengah hero -->
+        <div class="hero-main flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 text-center flex flex-col items-center justify-center">
+          <div class="inline-flex items-center gap-3 bg-white px-4 sm:px-5 py-2 rounded-full shadow-[0_12px_30px_rgba(7,26,51,0.45)] mb-6 sm:mb-7">
+            <div class="logo-pill logo-pill-plain" id="hero-logo-pill">
+              <img src="assets/logo/tutwuri.png" alt="Logo Tut Wuri Handayani" onerror="handleLogoError(this)">
+              <img src="assets/logo/unila.png" alt="Logo Universitas Lampung" onerror="handleLogoError(this)">
+              <img src="assets/logo/kkn.png" alt="Logo KKN" onerror="handleLogoError(this)">
+            </div>
+            <span id="hero-logo-divider" class="h-4 w-px bg-navy-900/20"></span>
+            <span class="font-heading font-extrabold text-[11px] sm:text-xs tracking-[0.14em] text-navy-900 uppercase">Universitas Lampung</span>
+          </div>
+
+          <h1 class="leading-none">
+            <span class="block font-heading font-black text-[clamp(1.7rem,4.1vw,3.5rem)] tracking-tight uppercase text-white drop-shadow-[0_6px_20px_rgba(7,26,51,0.5)]">
+              Kuliah Kerja Nyata
+            </span>
+            <span class="block font-display font-bold text-[clamp(2rem,4.8vw,4.25rem)] tracking-tight uppercase mt-2.5 bg-gradient-to-b from-white via-skykkn-100 to-skykkn-300 bg-clip-text text-transparent">
+              Kupang Teba 2
+            </span>
+          </h1>
+
+          <!-- Kapsul Lokasi + Panah Samping -->
+          <div class="mt-8 sm:mt-10 flex items-center justify-center gap-4 sm:gap-7">
+            <svg class="hidden sm:block w-24 md:w-32 h-5 text-white/80 shrink-0" viewBox="0 0 130 22" fill="none" aria-hidden="true">
+              <path d="M6 2L16 11L6 20M26 2L36 11L26 20M46 2L56 11L46 20M66 2L76 11L66 20M86 2L96 11L86 20M106 2L116 11L106 20" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Kupang+Teba,+Teluk+Betung+Utara,+Bandar+Lampung"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Buka lokasi Kupang Teba di Google Maps"
+               class="group inline-flex items-center gap-2.5 bg-white hover:bg-skykkn-100 text-navy-900 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-[0_14px_32px_rgba(7,26,51,0.45)] hover:scale-[1.03] transition-all duration-200">
+              <span class="w-6 h-6 rounded-full bg-skykkn-100 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-red-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </span>
+              <span class="font-heading font-extrabold text-xs sm:text-sm md:text-base">Kupang Teba, Teluk Betung Utara</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0 text-navy-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+
+            <svg class="hidden sm:block w-24 md:w-32 h-5 text-white/80 shrink-0" viewBox="0 0 130 22" fill="none" aria-hidden="true">
+              <path d="M24 2L14 11L24 20M44 2L34 11L44 20M64 2L54 11L64 20M84 2L74 11L84 20M104 2L94 11L104 20M124 2L114 11L124 20" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Slogan Tanpa Tanda Petik -->
+          <div class="mt-8 sm:mt-11 max-w-2xl mx-auto">
+            <p class="font-editorial italic text-xl sm:text-2xl text-skykkn-100">Melangkah dengan Hati</p>
+            <p class="font-heading font-extrabold text-2xl sm:text-3xl md:text-4xl tracking-tight text-white mt-1">Mengabdi untuk Aksi</p>
+          </div>
+        </div>
+
+        <!-- Sobekan kertas atas tepat di batas bawah layar pertama -->
+        <div class="w-full overflow-hidden leading-none -mb-px relative z-20">
+          <svg class="w-full h-14 sm:h-20 md:h-24 block" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,46 L60,38 L120,46 L180,32 L240,46 L300,34 L360,46 L420,32 L480,44 L540,34 L600,46 L660,30 L720,42 L780,32 L840,44 L900,30 L960,44 L1020,32 L1080,46 L1140,30 L1200,44 L1260,34 L1320,46 L1380,34 L1440,42 L1440,120 L0,120 Z" fill="#BAE6FD"/>
+            <path d="M0,58 L70,46 L140,56 L210,42 L280,56 L350,44 L420,56 L490,40 L560,54 L630,40 L700,54 L770,42 L840,54 L910,40 L980,54 L1050,42 L1120,56 L1190,42 L1260,56 L1330,44 L1440,52 L1440,120 L0,120 Z" fill="#E0F2FE"/>
+            <path d="M0,68 L80,56 L160,66 L240,50 L320,66 L400,54 L480,66 L560,50 L640,66 L720,52 L800,66 L880,50 L960,66 L1040,52 L1120,66 L1200,50 L1280,66 L1360,54 L1440,64 L1440,120 L0,120 Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- DI BAWAH LAYAR PERTAMA (baru kelihatan pas di-scroll): 4 Foto + Sobekan Kertas Bawah -->
+      <div class="relative z-20 w-full">
+        <!-- Taruh foto kelompok di assets/hero/hero-1.jpg sampai hero-4.jpg -->
+        <div class="bg-paper">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-0 w-full overflow-hidden">
+            <div class="hero-photo"><img src="assets/hero/hero-1.jpg" alt="Kebersamaan Kupang Teba 2" onerror="handleHeroPhotoError(this, 'Kebersamaan Tim')"></div>
+            <div class="hero-photo"><img src="assets/hero/hero-2.jpg" alt="Kegiatan Kupang Teba 2" onerror="handleHeroPhotoError(this, 'Survei Lokasi')"></div>
+            <div class="hero-photo"><img src="assets/hero/hero-3.jpg" alt="Tim Kupang Teba 2" onerror="handleHeroPhotoError(this, 'Koordinasi Kelompok')"></div>
+            <div class="hero-photo"><img src="assets/hero/hero-4.jpg" alt="Anggota Kupang Teba 2" onerror="handleHeroPhotoError(this, 'Kupang Teba 2')"></div>
+          </div>
+        </div>
+
+        <div class="w-full overflow-hidden leading-none -mt-1 relative z-20 bg-paper">
+          <svg class="w-full h-14 sm:h-20 md:h-24 block" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,34 L70,46 L140,32 L210,48 L280,34 L350,48 L420,32 L490,46 L560,32 L630,46 L700,32 L770,48 L840,32 L910,46 L980,34 L1050,48 L1120,32 L1190,46 L1260,34 L1330,48 L1440,36 L1440,120 L0,120 Z" fill="#E0F2FE"/>
+            <path d="M0,48 L80,60 L160,46 L240,62 L320,48 L400,62 L480,46 L560,60 L640,46 L720,62 L800,46 L880,60 L960,48 L1040,62 L1120,46 L1200,60 L1280,46 L1360,60 L1440,54 L1440,120 L0,120 Z" fill="#134074"/>
+            <path d="M0,62 L90,74 L180,60 L270,76 L360,60 L450,74 L540,58 L630,72 L720,58 L810,74 L900,58 L990,72 L1080,60 L1170,74 L1260,58 L1350,72 L1440,64 L1440,120 L0,120 Z" fill="#0B2545"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. STRUKTUR ANGGOTA ============ -->
+    <section id="struktur" class="relative pt-10 sm:pt-14 pb-24 sm:pb-28 px-4 sm:px-6 bg-navy-900 overflow-hidden">
+
+      <!-- Garis kontur -->
+      <svg class="absolute inset-0 w-full h-full opacity-[0.16] pointer-events-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#7DD3FC" stroke-width="1">
+          <path d="M-120,180 C240,90 480,310 860,210 C1180,125 1340,260 1560,190"/>
+          <path d="M-120,235 C260,145 500,365 880,265 C1200,180 1360,315 1560,245"/>
+          <path d="M-120,290 C280,200 520,420 900,320 C1220,235 1380,370 1560,300"/>
+          <path d="M-100,680 C290,580 560,790 940,690 C1240,610 1380,730 1560,660"/>
+          <path d="M-100,735 C310,635 580,845 960,745 C1260,665 1400,785 1560,715"/>
+          <path d="M-100,1180 C250,1080 540,1290 910,1190 C1210,1110 1370,1240 1560,1160"/>
+          <path d="M-100,1235 C270,1135 560,1345 930,1245 C1230,1165 1390,1295 1560,1215"/>
+        </g>
+      </svg>
+
+      <!-- Heksagon kiri atas -->
+      <svg class="hidden lg:block absolute top-24 left-8 w-56 h-56 text-skykkn-200/[0.16] pointer-events-none" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <polygon points="50,10 82,28 82,64 50,82 18,64 18,28" stroke="currentColor" stroke-width="1.3"/>
+        <polygon points="114,10 146,28 146,64 114,82 82,64 82,28" stroke="currentColor" stroke-width="1.3"/>
+        <polygon points="82,64 114,82 114,118 82,136 50,118 50,82" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+
+      <!-- Tanda silang kanan -->
+      <svg class="hidden lg:block absolute top-96 right-10 w-24 h-44 text-white/[0.18] pointer-events-none" viewBox="0 0 60 110" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.5">
+          <path d="M6 6L16 16M16 6L6 16"/><path d="M6 28L16 38M16 28L6 38"/>
+          <path d="M6 50L16 60M16 50L6 60"/><path d="M6 72L16 82M16 72L6 82"/>
+          <path d="M26 17L36 27M36 17L26 27"/><path d="M26 39L36 49M36 39L26 49"/>
+          <path d="M26 61L36 71M36 61L26 71"/>
+        </g>
+      </svg>
+
+      <!-- Heksagon kiri bawah -->
+      <svg class="hidden lg:block absolute bottom-32 left-12 w-52 h-52 text-skykkn-200/[0.15] pointer-events-none" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <polygon points="50,10 82,28 82,64 50,82 18,64 18,28" stroke="currentColor" stroke-width="1.3"/>
+        <polygon points="82,64 114,82 114,118 82,136 50,118 50,82" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+
+      <!-- Orb cahaya biru terang -->
+      <div class="absolute top-24 left-[12%] w-96 h-96 bg-skykkn-400/20 rounded-full blur-[120px] animate-float-slow pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute top-1/2 right-[8%] w-[26rem] h-[26rem] bg-navy-700/55 rounded-full blur-[130px] animate-float-reverse pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-28 left-1/3 w-96 h-96 bg-skykkn-300/15 rounded-full blur-[125px] pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-up">
+          <span class="inline-block font-heading text-xs font-bold tracking-[0.2em] uppercase text-skykkn-200 mb-2">
+            Kelompok KKN Kupang Teba 2 • Periode 2027
+          </span>
+          <h2 class="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight text-white">Struktur Anggota</h2>
+          <p class="text-skykkn-100/85 text-sm sm:text-base mt-3 leading-relaxed">
+            11 mahasiswa Universitas Lampung yang mengabdi di Kelurahan Kupang Teba. Ketuk kartu untuk memperbesar, lalu buka Instagram anggota dari situ.
+          </p>
+        </div>
+
+        <!-- Kartu diisi otomatis oleh script.js dari data.js -->
+        <div class="space-y-12 sm:space-y-14">
+
+          <div class="fade-up">
+            <div class="text-center mb-5"><span class="tier-label">Pimpinan Kelompok</span></div>
+            <div id="row-pimpinan" class="flex flex-wrap justify-center gap-6 sm:gap-8"></div>
+          </div>
+
+          <div class="fade-up">
+            <div class="text-center mb-5"><span class="tier-label">Kesekretariatan</span></div>
+            <div id="row-sekretaris" class="flex flex-wrap justify-center gap-6 sm:gap-8"></div>
+          </div>
+
+          <div class="fade-up">
+            <div class="text-center mb-5"><span class="tier-label">Bendahara</span></div>
+            <div id="row-bendahara" class="flex justify-center"></div>
+          </div>
+
+          <div class="fade-up">
+            <div class="text-center mb-5"><span class="tier-label">Divisi Humas</span></div>
+            <div class="space-y-6 sm:space-y-8">
+              <div id="row-humas-top" class="flex justify-center"></div>
+              <div id="row-humas-bottom" class="flex flex-wrap justify-center gap-6 sm:gap-8"></div>
+            </div>
+          </div>
+
+          <div class="fade-up">
+            <div class="text-center mb-5"><span class="tier-label">Divisi PDD</span></div>
+            <div id="row-pdd" class="flex flex-wrap justify-center gap-6 sm:gap-8"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. PROGRAM KERJA (COMING SOON) ============ -->
+    <section id="program" class="relative py-24 sm:py-32 bg-navy-900 overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(56,189,248,0.22),rgba(11,37,69,0)_72%)] pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Grid halus -->
+      <svg class="absolute inset-0 w-full h-full opacity-[0.1] pointer-events-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <pattern id="comingSoonGrid" width="64" height="64" patternUnits="userSpaceOnUse">
+            <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#E0F2FE" stroke-width="0.7"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#comingSoonGrid)"/>
+      </svg>
+
+      <!-- Heksagon kanan atas -->
+      <svg class="hidden md:block absolute top-14 right-14 w-48 h-48 text-skykkn-200/[0.15] pointer-events-none" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <polygon points="50,10 82,28 82,64 50,82 18,64 18,28" stroke="currentColor" stroke-width="1.3"/>
+        <polygon points="114,10 146,28 146,64 114,82 82,64 82,28" stroke="currentColor" stroke-width="1.3"/>
+        <polygon points="82,64 114,82 114,118 82,136 50,118 50,82" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center fade-up">
+        <p class="font-heading text-xs sm:text-sm font-bold tracking-[0.26em] uppercase text-skykkn-200 mb-3">
+          KKN Unila • Kupang Teba 2 • Periode 2027
+        </p>
+        <h2 class="font-heading text-5xl sm:text-7xl md:text-8xl font-black tracking-tight uppercase leading-none bg-gradient-to-b from-white via-skykkn-100 to-skykkn-300 bg-clip-text text-transparent">
+          Coming Soon
+        </h2>
+      </div>
+
+      <!-- Teks berjalan -->
+      <div class="relative z-10 my-10 py-3.5 border-y border-skykkn-200/20 bg-navy-800/75 backdrop-blur-md overflow-hidden select-none marquee-mask" aria-hidden="true">
+        <div class="animate-marquee items-center gap-8 text-xs sm:text-sm font-heading font-bold tracking-[0.18em] uppercase text-white">
+          <span>Program Kerja</span><span class="text-skykkn-300">•</span>
+          <span>Survei Lapangan</span><span class="text-skykkn-300">•</span>
+          <span>Dokumentasi Kegiatan</span><span class="text-skykkn-300">•</span>
+          <span>KKN Kupang Teba 2</span><span class="text-skykkn-300">•</span>
+          <span>Periode 2027</span><span class="text-skykkn-300">•</span>
+          <span>Program Kerja</span><span class="text-skykkn-300">•</span>
+          <span>Survei Lapangan</span><span class="text-skykkn-300">•</span>
+          <span>Dokumentasi Kegiatan</span><span class="text-skykkn-300">•</span>
+          <span>KKN Kupang Teba 2</span><span class="text-skykkn-300">•</span>
+          <span>Periode 2027</span><span class="text-skykkn-300">•</span>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 fade-up">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+
+          <div class="navy-glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-skykkn-300/55 transition-all duration-300">
+            <div>
+              <div class="icon-box"><i data-lucide="clipboard-list" class="w-5 h-5"></i></div>
+              <span class="font-heading text-[11px] font-bold uppercase tracking-widest text-skykkn-200">01 • Rencana Pengabdian</span>
+              <h3 class="font-display text-xl font-bold mt-1 text-white">Program Kerja</h3>
+              <p class="text-sm text-skykkn-100/85 mt-3 leading-relaxed">Dalam tahap survei potensi wilayah dan penyusunan program kerja bersama Kelurahan Kupang Teba.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-skykkn-200/20 flex items-center justify-between text-xs font-heading font-bold text-skykkn-100">
+              <span>Periode 2027</span><span class="text-skykkn-300">Tahap Survei</span>
+            </div>
+          </div>
+
+          <div class="navy-glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-skykkn-300/55 transition-all duration-300">
+            <div>
+              <div class="icon-box"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+              <span class="font-heading text-[11px] font-bold uppercase tracking-widest text-skykkn-200">02 • Lokasi Penempatan</span>
+              <h3 class="font-display text-xl font-bold mt-1 text-white">Titik Posko dan Wilayah</h3>
+              <p class="text-sm text-skykkn-100/85 mt-3 leading-relaxed">Kelurahan Kupang Teba, Kecamatan Teluk Betung Utara, Kota Bandar Lampung.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-skykkn-200/20">
+              <a href="https://www.google.com/maps/search/?api=1&query=Kupang+Teba,+Teluk+Betung+Utara,+Bandar+Lampung"
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-white hover:text-skykkn-200 transition-colors">
+                <span>Lihat di Google Maps</span><i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="navy-glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-skykkn-300/55 transition-all duration-300">
+            <div>
+              <div class="icon-box"><i data-lucide="folder-open" class="w-5 h-5"></i></div>
+              <span class="font-heading text-[11px] font-bold uppercase tracking-widest text-skykkn-200">03 • Publikasi dan Logbook</span>
+              <h3 class="font-display text-xl font-bold mt-1 text-white">Arsip dan Dokumentasi</h3>
+              <p class="text-sm text-skykkn-100/85 mt-3 leading-relaxed">Galeri kegiatan dan logbook pengabdian masyarakat Periode 2027.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-skykkn-200/20 flex items-center justify-between text-xs font-heading font-bold text-skykkn-100">
+              <span>Arsip Digital</span><span class="text-skykkn-300">Segera Terisi</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. TENTANG KAMI ============ -->
+    <section id="tentang-kami" class="relative py-20 sm:py-24 px-4 sm:px-6 bg-navy-900 overflow-hidden">
+
+      <!-- Garis kontur halus -->
+      <svg class="absolute inset-0 w-full h-full opacity-[0.12] pointer-events-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#7DD3FC" stroke-width="1">
+          <path d="M-100,120 C260,40 540,220 920,130 C1220,60 1380,180 1560,110"/>
+          <path d="M-100,175 C280,95 560,275 940,185 C1240,115 1400,235 1560,165"/>
+        </g>
+      </svg>
+      <div class="absolute -bottom-24 left-1/3 w-96 h-96 bg-skykkn-400/20 rounded-full blur-[120px] pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto fade-up">
+        <div class="navy-glass-panel rounded-[2rem] p-7 sm:p-10 lg:p-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <div class="lg:col-span-7 space-y-4">
+              <span class="inline-block font-heading text-xs font-bold uppercase tracking-[0.2em] text-skykkn-200">Tentang Kami • Periode 2027</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
+                KKN Unila Kelompok <span class="text-skykkn-300">Kupang Teba 2</span>
+              </h2>
+              <p class="text-skykkn-100/90 text-sm sm:text-base leading-relaxed">
+                Kuliah Kerja Nyata Universitas Lampung Kelompok <strong class="text-white font-semibold">Kupang Teba 2</strong> Periode 2027 terdiri dari <strong class="text-white font-semibold">11 mahasiswa lintas program studi</strong> yang melaksanakan pengabdian masyarakat di <strong class="text-white font-semibold">Kelurahan Kupang Teba, Kecamatan Teluk Betung Utara, Kota Bandar Lampung</strong>. Berlandaskan semangat <em>Melangkah dengan Hati, Mengabdi untuk Aksi</em>, kami hadir untuk berkolaborasi bersama warga dalam membangun potensi lingkungan dan sosial masyarakat.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 space-y-3">
+
+              <!-- Instagram kelompok -->
+              <a href="https://www.instagram.com/kknkupangteba2/" target="_blank" rel="noopener noreferrer" class="link-card group">
+                <div class="flex items-center gap-3.5">
+                  <div class="link-icon bg-gradient-to-br from-skykkn-400 to-navy-800">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+                  </div>
+                  <div>
+                    <p class="font-heading font-bold text-sm text-white">Instagram</p>
+                    <p class="text-xs text-skykkn-100/80">@kknkupangteba2</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-skykkn-200 group-hover:text-white transition-colors"></i>
+              </a>
+
+              <!-- TikTok kelompok -->
+              <a href="https://www.tiktok.com/@kkn.kupangteba2" target="_blank" rel="noopener noreferrer" class="link-card group">
+                <div class="flex items-center gap-3.5">
+                  <div class="link-icon bg-navy-900">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                  </div>
+                  <div>
+                    <p class="font-heading font-bold text-sm text-white">TikTok</p>
+                    <p class="text-xs text-skykkn-100/80">@kkn.kupangteba2</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-skykkn-200 group-hover:text-white transition-colors"></i>
+              </a>
+
+              <!-- Lokasi -->
+              <a href="https://www.google.com/maps/search/?api=1&query=Kupang+Teba,+Teluk+Betung+Utara,+Bandar+Lampung" target="_blank" rel="noopener noreferrer" class="link-card group">
+                <div class="flex items-center gap-3.5">
+                  <div class="link-icon bg-white/15 text-skykkn-200"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+                  <div>
+                    <p class="font-heading font-bold text-sm text-white">Lokasi Google Maps</p>
+                    <p class="text-xs text-skykkn-100/80">Kupang Teba, Teluk Betung Utara</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-skykkn-200 group-hover:text-white transition-colors"></i>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 bg-navy-900 text-skykkn-100/85 border-t border-skykkn-200/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <p class="font-heading font-bold text-xs sm:text-sm text-white">
+        KKN Universitas Lampung • Kelompok Kupang Teba 2 • Periode 2027
+      </p>
+      <button type="button" id="scroll-top-btn" aria-label="Kembali ke atas"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full nav-glass text-xs font-heading font-bold text-white hover:bg-white/20 transition-colors">
+        <span>Kembali ke Atas</span>
+        <i data-lucide="arrow-up" class="w-4 h-4 text-skykkn-200"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- POP-UP PRATINJAU KARTU -->
+  <div id="member-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div id="member-modal-box" class="nav-glass rounded-3xl max-w-3xl w-full p-6 sm:p-8 relative scale-95 opacity-0 transition-all duration-200 max-h-[92vh] overflow-y-auto">
+      <button type="button" id="close-modal-btn" aria-label="Tutup"
+              class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center z-30 transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+        <div class="sm:col-span-5 flex justify-center">
+          <div id="modal-card-preview" class="w-full max-w-[250px] rounded-2xl overflow-hidden shadow-2xl">
+            <img id="modal-card-img" src="" alt="" class="w-full h-auto block">
+          </div>
+        </div>
+
+        <div class="sm:col-span-7 space-y-4 text-center sm:text-left">
+          <span id="modal-division-badge" class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-heading font-bold uppercase tracking-wider bg-white/15 text-skykkn-100 border border-skykkn-200/30"></span>
+          <div>
+            <h3 id="modal-name" class="font-display text-2xl sm:text-3xl font-bold leading-snug text-white"></h3>
+            <p id="modal-role" class="text-sm font-bold text-skykkn-200 mt-1"></p>
+          </div>
+          <p class="text-xs sm:text-sm text-skykkn-100/85 leading-relaxed">
+            Anggota KKN Universitas Lampung Kelompok Kupang Teba 2, Periode 2027.
+          </p>
+          <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+            <a id="modal-ig-link" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-skykkn-100 text-navy-900 font-heading font-extrabold text-xs tracking-wide shadow-md transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+              <span id="modal-ig-handle"></span>
+            </a>
+            <button type="button" id="close-modal-footer-btn"
+                    class="px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-xs tracking-wide transition-colors">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
