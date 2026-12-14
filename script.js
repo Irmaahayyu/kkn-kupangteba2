@@ -75,6 +75,15 @@
     document.getElementById("modal-name").textContent = m.nama;
     document.getElementById("modal-role").textContent = m.jabatan;
 
+    // Program studi dan fakultas
+    const prodiEl = document.getElementById("modal-prodi");
+    if (m.prodi && m.fakultas) {
+      prodiEl.textContent = m.prodi + " • " + m.fakultas;
+      prodiEl.classList.remove("hidden");
+    } else {
+      prodiEl.classList.add("hidden");
+    }
+
     const link = document.getElementById("modal-ig-link");
     if (m.instagram) {
       link.href = "https://www.instagram.com/" + m.instagram + "/";
